@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meine API Webseite</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <div class="container my-5">
+    <h1 class="text-center mb-4">Meine API Webseite</h1>
+
+    <div class="card p-4 shadow-sm">
+      <h3>Zufälliges Katzenbild</h3>
+      <p>Klicke auf den Button, um ein Katzenbild zu laden.</p>
+
+      <button id="katzenButton" class="btn btn-primary">
+        Katzenbild laden
+      </button>
+
+      <div id="katzenErgebnis" class="mt-3">
+        Hier erscheint das Katzenbild.
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
