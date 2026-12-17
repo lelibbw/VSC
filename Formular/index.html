@@ -1,0 +1,795 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>future. | Bewerbungsportal</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
+
+    <!-- Eigenes Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+        <div class="container py-2">
+
+            <a class="navbar-brand" href="index.html">
+                <span class="brand-icon">
+                    <i class="bi bi-layers"></i>
+                </span>
+                future<span class="brand-dot">.</span>
+            </a>
+
+            <span class="nav-description">
+                Karriere & Praktikum
+            </span>
+
+        </div>
+    </nav>
+
+
+    <!-- HAUPTBEREICH -->
+
+    <main class="container main-container py-4 py-md-5">
+
+        <!-- HEADER -->
+
+        <header class="hero p-4 p-md-5 mb-4">
+
+            <span class="eyebrow">
+                DEIN NÄCHSTER SCHRITT
+            </span>
+
+            <h1 class="display-5 fw-bold mt-3">
+                Deine Zukunft beginnt hier.
+            </h1>
+
+            <p class="hero-description">
+                Neue Perspektiven. Spannende Aufgaben.
+                Raum für deine Ideen.
+                Starte deine Karriere mit einem Praktikum bei uns.
+            </p>
+
+            <div class="hero-info d-flex flex-wrap gap-4 mt-4">
+
+                <span>
+                    <i class="bi bi-clock me-2"></i>
+                    Ca. 5 Minuten
+                </span>
+
+                <span>
+                    <i class="bi bi-file-earmark-check me-2"></i>
+                    Online-Bewerbung
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- BEWERBUNGSFORMULAR -->
+
+        <div class="card application-card">
+
+            <div class="card-body p-4 p-md-5">
+
+                <h2 class="fw-bold">
+                    Bewirb dich bei uns.
+                </h2>
+
+                <p class="text-body-secondary">
+                    Wir freuen uns darauf, dich kennenzulernen.
+                    Alle mit * markierten Felder sind Pflichtfelder.
+                </p>
+
+
+                <!-- FORTSCHRITTSANZEIGE -->
+
+                <div class="progress-container mb-5 mt-4">
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <small class="fw-semibold">
+                            Dein Fortschritt
+                        </small>
+
+                        <small id="progressText">
+                            0 %
+                        </small>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div id="progressBar"
+                            class="progress-bar"
+                            role="progressbar"
+                            aria-label="Bewerbungsfortschritt"
+                            aria-valuenow="0"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            style="width: 0%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <form id="applicationForm"
+                    action="https://webhook.site/8d16d79c-bec6-4520-9c1a-292bc0c54c4a"
+                    method="post"
+                    enctype="multipart/form-data">
+
+
+
+                    <!-- ============================ -->
+                    <!-- 01 PERSÖNLICHE ANGABEN -->
+                    <!-- ============================ -->
+
+                    <section class="form-section">
+
+                        <div class="section-heading">
+
+                            <div class="section-icon">
+                                <i class="bi bi-person"></i>
+                            </div>
+
+                            <div>
+                                <span class="section-number">
+                                    ABSCHNITT 01
+                                </span>
+
+                                <h3>Persönliche Angaben</h3>
+                            </div>
+
+                        </div>
+
+                        <div class="row g-3">
+
+                            <!-- Geschlecht -->
+
+                            <div class="col-md-6">
+
+                                <label for="gender" class="form-label">
+                                    Geschlecht *
+                                </label>
+
+                                <select id="gender"
+                                    name="gender"
+                                    class="form-select"
+                                    required>
+
+                                    <option value="" disabled selected>
+                                        Bitte auswählen
+                                    </option>
+
+                                    <option value="female">
+                                        Weiblich
+                                    </option>
+
+                                    <option value="male">
+                                        Männlich
+                                    </option>
+
+                                    <option value="diverse">
+                                        Divers
+                                    </option>
+
+                                    <option value="unspecified">
+                                        Keine Angabe
+                                    </option>
+
+                                </select>
+
+                                <div class="invalid-feedback">
+                                    Bitte wähle eine Option aus.
+                                </div>
+
+                            </div>
+
+
+                            <!-- Geburtsdatum -->
+
+                            <div class="col-md-6">
+
+                                <label for="birthdate" class="form-label">
+                                    Geburtsdatum *
+                                </label>
+
+                                <input type="date"
+                                    id="birthdate"
+                                    name="birthdate"
+                                    class="form-control"
+                                    autocomplete="bday"
+                                    min="1900-01-01"
+                                    required>
+
+                                <div class="invalid-feedback">
+                                    Bitte gib ein gültiges Geburtsdatum ein.
+                                </div>
+
+                            </div>
+
+
+                            <!-- Vorname -->
+
+                            <div class="col-md-6">
+
+                                <label for="firstname" class="form-label">
+                                    Vorname *
+                                </label>
+
+                                <input type="text"
+                                    id="firstname"
+                                    name="firstname"
+                                    class="form-control"
+                                    placeholder="Anna"
+                                    autocomplete="given-name"
+                                    pattern=".*\S.*"
+                                    maxlength="80"
+                                    required>
+
+                                <div class="invalid-feedback">
+                                    Bitte gib deinen Vornamen ein.
+                                </div>
+
+                            </div>
+
+
+                            <!-- Nachname -->
+
+                            <div class="col-md-6">
+
+                                <label for="lastname" class="form-label">
+                                    Nachname *
+                                </label>
+
+                                <input type="text"
+                                    id="lastname"
+                                    name="lastname"
+                                    class="form-control"
+                                    placeholder="Muster"
+                                    autocomplete="family-name"
+                                    pattern=".*\S.*"
+                                    maxlength="80"
+                                    required>
+
+                                <div class="invalid-feedback">
+                                    Bitte gib deinen Nachnamen ein.
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ============================ -->
+                    <!-- 02 ADRESSE UND KONTAKT -->
+                    <!-- ============================ -->
+
+                    <section class="form-section">
+
+                        <div class="section-heading">
+
+                            <div class="section-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+
+                            <div>
+                                <span class="section-number">
+                                    ABSCHNITT 02
+                                </span>
+
+                                <h3>Adresse und Kontakt</h3>
+                            </div>
+
+                        </div>
+
+                        <div class="row g-3">
+
+                            <!-- Strasse -->
+
+                            <div class="col-8 col-md-9">
+
+                                <label for="street" class="form-label">
+                                    Strasse *
+                                </label>
+
+                                <input type="text"
+                                    id="street"
+                                    name="street"
+                                    class="form-control"
+                                    placeholder="Bahnhofstrasse"
+                                    pattern=".*\S.*"
+                                    maxlength="100"
+                                    required>
+
+                                <div class="invalid-feedback">
+                                    Bitte gib deine Strasse ein.
+                                </div>
+
+                            </div>
+
+
+                            <!-- Hausnummer -->
+
+                            <div class="col-4 col-md-3">
+
+                                <label for="number" class="form-label">
+                                    Nr. *
+                                </label>
+
+                                <input type="text"
+                                    id="number"
+                                    name="number"
+                                    class="form-control"
+                                    placeholder="12a"
+                                    pattern="[0-9]+[a-zA-Z]?"
+                                    maxlength="10"
+                                    required>
+
+                                <div class="invalid-feedback">
+                                    Ungültige Hausnummer.
+                                </div>
+
+                            </div>
+
+
+                            <!-- PLZ -->
+
+                            <div class="col-4 col-md-3">
+
+                                <label for="postalcode" class="form-label">
+                                    PLZ *
+                                </label>
+
+                                <input type="text"
+                                    id="postalcode"
+                                    name="postalcode"
+                                    class="form-control"
+                                    placeholder="8001"
+                                    autocomplete="postal-code"
+                                    inputmode="numeric"
+                                    pattern="[1-9][0-9]{3}"
+                                    maxlength="4"
+                                    required>
+
+                                <div class="invalid-feedback">
+                                    Bitte gib eine vierstellige PLZ ein.
+                                </div>
+
+                            </div>
+
+
+                            <!-- Ort -->
+
+                            <div class="col-8 col-md-9">
+
+                                <label for="city" class="form-label">
+                                    Ort *
+                                </label>
+
+                                <input type="text"
+                                    id="city"
+                                    name="city"
+                                    class="form-control"
+                                    placeholder="Zürich"
+                                    autocomplete="address-level2"
+                                    pattern=".*\S.*"
+                                    maxlength="80"
+                                    required>
+
+                                <div class="invalid-feedback">
+                                    Bitte gib deinen Wohnort ein.
+                                </div>
+
+                            </div>
+
+
+                            <!-- E-Mail -->
+
+                            <div class="col-md-6">
+
+                                <label for="email" class="form-label">
+                                    E-Mail *
+                                </label>
+
+                                <input type="email"
+                                    id="email"
+                                    name="email"
+                                    class="form-control"
+                                    placeholder="anna@beispiel.ch"
+                                    autocomplete="email"
+                                    maxlength="150"
+                                    required>
+
+                                <div class="invalid-feedback">
+                                    Bitte gib eine gültige E-Mail-Adresse ein.
+                                </div>
+
+                            </div>
+
+
+                            <!-- Handynummer -->
+
+                            <div class="col-md-6">
+
+                                <label for="phone" class="form-label">
+                                    Handynummer *
+                                </label>
+
+                                <input type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    class="form-control"
+                                    placeholder="+41 79 123 45 67"
+                                    autocomplete="tel"
+                                    pattern="(\+41|0041|0)\s?7[0-9](\s?[0-9]){7}"
+                                    maxlength="25"
+                                    required>
+
+                                <div class="invalid-feedback">
+                                    Bitte gib eine gültige Schweizer
+                                    Handynummer ein.
+                                </div>
+
+                            </div>
+
+
+                            <!-- Bevorzugte Kontaktaufnahme -->
+
+                            <fieldset class="col-12 mt-4">
+
+                                <legend class="form-label fs-6">
+                                    Bevorzugte Art der Kontaktaufnahme *
+                                </legend>
+
+                                <div class="row g-3">
+
+                                    <div class="col-sm-6">
+
+                                        <input type="radio"
+                                            class="btn-check"
+                                            id="contactEmail"
+                                            name="contact"
+                                            value="email"
+                                            required>
+
+                                        <label for="contactEmail"
+                                            class="contact-option">
+
+                                            <i class="bi bi-envelope"></i>
+                                            E-Mail
+
+                                        </label>
+
+                                    </div>
+
+                                    <div class="col-sm-6">
+
+                                        <input type="radio"
+                                            class="btn-check"
+                                            id="contactPhone"
+                                            name="contact"
+                                            value="phone"
+                                            required>
+
+                                        <label for="contactPhone"
+                                            class="contact-option">
+
+                                            <i class="bi bi-telephone"></i>
+                                            Telefon
+
+                                        </label>
+
+                                    </div>
+
+                                </div>
+
+                                <div id="contactError"
+                                    class="text-danger small mt-2"
+                                    hidden>
+
+                                    Bitte wähle eine Kontaktart aus.
+
+                                </div>
+
+                            </fieldset>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ============================ -->
+                    <!-- 03 BEWERBUNGSUNTERLAGEN -->
+                    <!-- ============================ -->
+
+                    <section class="form-section">
+
+                        <div class="section-heading">
+
+                            <div class="section-icon">
+                                <i class="bi bi-folder2-open"></i>
+                            </div>
+
+                            <div>
+                                <span class="section-number">
+                                    ABSCHNITT 03
+                                </span>
+
+                                <h3>Bewerbungsunterlagen</h3>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Motivationsschreiben -->
+
+                        <div class="mb-4">
+
+                            <label for="motivation" class="form-label">
+                                Motivationsschreiben *
+                            </label>
+
+                            <textarea id="motivation"
+                                name="motivation"
+                                class="form-control"
+                                rows="6"
+                                minlength="50"
+                                maxlength="2000"
+                                placeholder="Erzähle uns etwas über dich, deine Interessen und warum du dein Praktikum bei uns absolvieren möchtest."
+                                required></textarea>
+
+                            <div class="invalid-feedback">
+                                Bitte schreibe mindestens 50 Zeichen.
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-2">
+
+                                <small class="text-body-secondary">
+                                    Mindestens 50 Zeichen
+                                </small>
+
+                                <small id="characterCount">
+                                    0 / 2000
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Lebenslauf -->
+
+                        <div class="mb-4">
+
+                            <label for="cv" class="form-label">
+                                Lebenslauf *
+                            </label>
+
+                            <div class="upload-area">
+
+                                <i class="bi bi-cloud-arrow-up upload-icon"></i>
+
+                                <p class="fw-semibold mb-1">
+                                    Lade deinen Lebenslauf hoch
+                                </p>
+
+                                <p class="text-body-secondary small">
+                                    PDF-Datei · Maximal 5 MB
+                                </p>
+
+                                <input type="file"
+                                    id="cv"
+                                    name="cv"
+                                    class="form-control"
+                                    accept=".pdf,application/pdf"
+                                    required>
+
+                                <div class="invalid-feedback">
+                                    Bitte lade eine gültige PDF-Datei hoch.
+                                </div>
+
+                                <div id="fileInfo"
+                                    class="small mt-3"
+                                    aria-live="polite">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Portfolio -->
+
+                        <div>
+
+                            <label for="portfolio" class="form-label">
+
+                                Link zu deinem Portfolio
+
+                                <span class="optional-label">
+                                    Optional
+                                </span>
+
+                            </label>
+
+                            <div class="input-group has-validation">
+
+                                <span class="input-group-text">
+                                    <i class="bi bi-link-45deg"></i>
+                                </span>
+
+                                <input type="url"
+                                    id="portfolio"
+                                    name="portfolio"
+                                    class="form-control"
+                                    placeholder="https://mein-portfolio.ch"
+                                    pattern="https?://.+"
+                                    maxlength="500">
+
+                                <div class="invalid-feedback">
+                                    Bitte gib eine gültige URL ein.
+                                </div>
+
+                            </div>
+
+                            <div class="form-text">
+                                Beispielsweise deine Website oder dein
+                                GitHub-Profil.
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ============================ -->
+                    <!-- 04 DATENSCHUTZ -->
+                    <!-- ============================ -->
+
+                    <section class="form-section">
+
+                        <div class="section-heading">
+
+                            <div class="section-icon">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+
+                            <div>
+                                <span class="section-number">
+                                    ABSCHNITT 04
+                                </span>
+
+                                <h3>Datenschutz</h3>
+                            </div>
+
+                        </div>
+
+                        <div class="privacy-box">
+
+                            <div class="form-check">
+
+                                <input type="checkbox"
+                                    id="privacy"
+                                    name="privacy"
+                                    value="accepted"
+                                    class="form-check-input"
+                                    required>
+
+                                <label for="privacy" class="form-check-label">
+
+                                    Ich habe die Datenschutzbestimmungen
+                                    gelesen und akzeptiere diese. *
+
+                                </label>
+
+                                <div class="invalid-feedback">
+                                    Bitte akzeptiere die Datenschutzbestimmungen.
+                                </div>
+
+                            </div>
+
+                            <a href="https://policies.google.com/privacy?hl=de"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="privacy-link">
+
+                                Beispiel-Datenschutzbestimmungen lesen
+
+                                <i class="bi bi-box-arrow-up-right ms-1"></i>
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ABSENDEBUTTON -->
+
+                    <button type="submit"
+                        class="btn btn-primary submit-button w-100">
+
+                        <i class="bi bi-envelope-paper me-2"></i>
+                        Bewerbung absenden
+
+                    </button>
+
+                    <p class="text-center text-body-secondary small mt-3">
+                        Dies ist ein Übungsformular.
+                        Es werden noch keine Daten übermittelt.
+                    </p>
+
+
+                    <!-- ERFOLGSMELDUNG -->
+
+                    <div id="successMessage"
+                        class="alert alert-success mt-4"
+                        role="status"
+                        hidden>
+
+                        <i class="bi bi-check-circle-fill me-2"></i>
+
+                        <strong>Alles vollständig!</strong>
+
+                        <p class="mb-0 mt-2">
+                            Deine Bewerbung wurde erfolgreich validiert.
+                            Es wurden noch keine Daten an einen Server gesendet.
+                        </p>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="text-center py-4">
+
+        <span class="footer-brand">
+            future.
+        </span>
+
+        <p class="small text-body-secondary mt-2 mb-0">
+            Dein nächster Karriereschritt.
+        </p>
+
+    </footer>
+
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Eigenes JavaScript -->
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
